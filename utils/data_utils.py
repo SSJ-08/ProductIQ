@@ -6,6 +6,6 @@ def split_words(text,size=90,overlap=15):
         raise ValueError("require 0<=overlap<size")
     words =text.split()
     for start in range(0,len(words),size-overlap):
-        yield " ".join*=(words[start:start+size])
+        yield " ".join(words[start:start+size])
         if start+size>=len(words):
             break

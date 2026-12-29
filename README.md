@@ -47,7 +47,7 @@ Databricks SDK	      Programmatic interaction with Databricks services
 Git & GitHub	        Version control
 
 
-
+  
 **Dataset Description**
 ProductIQ uses an e-commerce dataset containing 20,000 product records.
 

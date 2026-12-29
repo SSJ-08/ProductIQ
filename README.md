@@ -62,3 +62,118 @@ description	Product description
 brand	Product brand
 product_specifications	Semi-structured product attributes
 product_rating	Product rating
+
+**Implementation Workflow**
+Phase 1 – Environment Configuration
+- Configure Databricks workspace resources.
+- Initialize the Databricks Workspace Client.
+- Configure catalog and schema names.
+- Define source tables and vector index names.
+- Configure embedding and LLM endpoints.
+- Import reusable utility modules.
+- 
+Phase 2 – Data Ingestion and Preprocessing
+Raw product information contains missing values, inconsistent formatting and semi-structured specifications that require cleaning before embedding generation.
+The preprocessing pipeline performs:
+- Data loading and schema inspection.
+- Missing value handling.
+- HTML tag removal.
+- Product category cleaning.
+- Product specification parsing.
+- Data quality validation.
+- Product text preparation.
+  
+Phase 3 – Text Chunking
+Product text is divided into smaller chunks to prepare it for embedding generation and semantic retrieval.
+Text chunking helps:
+- Manage embedding model input limits.
+- Preserve relevant product information.
+- Retrieve focused contextual information.
+- Control the amount of context supplied to the LLM.
+  
+Phase 4 – Embedding Generation and Vector Indexing
+Product text chunks are converted into numerical vector representations using an embedding model.
+The generated embeddings are indexed using Databricks Vector Search to support semantic retrieval.
+- Embedding model name.
+- Embedding dimensions.
+- Vector search endpoint type.
+- Vector index type.
+- Primary key.
+- Embedding source column.
+- Synchronization mode.
+  
+Phase 5 – Semantic Similarity Search
+The retrieval pipeline identifies product chunks that are semantically relevant to a user's query.
+For example:
+
+User query
+Show me comfortable women's cycling shorts made of cotton.
+
+Expected retrieval behavior
+
+Retrieve products containing relevant attributes such as:
+- Cotton or Cotton Lycra fabric.
+- Cycling shorts.
+- Women's clothing.
+- Relevant product descriptions
+
+Phase 6 – RAG Pipeline
+The RAG pipeline integrates semantic retrieval with LLM-based response generation.
+The pipeline consists of:
+1. Query processing – Accepts a natural language product query.
+2. Retrieval – Searches the vector index for relevant product chunks.
+3. Context construction – Organizes retrieved product information.
+4. Prompt engineering – Combines instructions, context and the user query.
+5. LLM inference – Generates a response using the supplied context.
+6. Response generation – Returns the generated product information.
+   
+Phase 7 – Prompt Engineering
+For example:
+You are an intelligent e-commerce product assistant.
+
+Answer the user's question using only the provided
+product information.
+
+Instructions:
+- Recommend only products present in the context.
+- Do not invent product specifications or prices.
+- Mention relevant product attributes.
+- If sufficient information is unavailable,
+  clearly state the limitation.
+
+Context:
+{context}
+
+User Question:
+{question}
+
+**Installation and Setup**
+Include instructions that allow another developer to reproduce your project.
+Prerequisites
+- Databricks workspace.
+- Python and PySpark environment.
+- Unity Catalog access.
+- Databricks Vector Search access.
+- Embedding model endpoint.
+- LLM serving endpoint.
+- Product dataset.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

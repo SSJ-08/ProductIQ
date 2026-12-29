@@ -36,15 +36,15 @@ ProductIQ addresses this problem through:
 
 **Tech Stack**
 Technology	          Purpose
-Python	              Core application development
-PySpark	              Distributed data processing
-Databricks	          Data and AI development platform
-Delta Lake	          Structured data storage
-Databricks            Vector Search	Vector indexing and semantic retrieval
-Embedding Model	      Conversion of text into vector representations
-Large Language Model	Context-aware response generation
-Databricks SDK	      Programmatic interaction with Databricks services
-Git & GitHub	        Version control
+1. Python-Core application development
+2. PySpark-Distributed data processing
+3. Databricks	          Data and AI development platform
+4. Delta Lake	          Structured data storage
+5. Databricks            Vector Search	Vector indexing and semantic retrieval
+6. Embedding Model	      Conversion of text into vector representations
+7. Large Language Model	Context-aware response generation
+8. Databricks SDK	      Programmatic interaction with Databricks services
+9. Git & GitHub	        Version control
 
 
   
